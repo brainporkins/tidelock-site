@@ -425,3 +425,12 @@ a{color:inherit}
 .case__art .art{top:16px;right:16px;width:142px;height:142px}
 .case__art{height:310px}
 @media (max-width:560px){.case__art .art{width:108px;height:108px;top:14px;right:12px}}
+.case--ink,.case--ink2,.case--navy,.case--sand,.case--linen{--badge-ink:var(--linen)}
+.case--ember{--badge-ink:var(--ember)}
+.art .scan{animation:scan 3.6s ease-in-out infinite}
+.art .badge{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.art .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(60px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.cs__art .case__metric{max-width:82%}.cs__art .case__num{white-space:nowrap}

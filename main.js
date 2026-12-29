@@ -318,6 +318,17 @@
       A('line',{x1:120,y1:120,x2:120,y2:44,stroke:'currentColor','stroke-width':3,'stroke-linecap':'round','class':'sweep'},s);
       A('circle',{cx:120,cy:120,r:5,fill:'var(--acc)'},s);
     },
+    agent:function(s){ // AI agent: reads a conversation and flags the promise that slipped
+      A('path',{d:'M24 40 h120 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-86 l-20 18 v-18 h-14 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14 z',fill:'currentColor',opacity:.1},s);
+      A('path',{d:'M24 40 h120 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-86 l-20 18 v-18 h-14 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14 z',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linejoin':'round'},s);
+      [[28,60,92],[28,76,110],[28,92,64]].forEach(function(l,i){A('rect',{x:l[0],y:l[1],width:l[2],height:6,rx:3,fill:i===1?'var(--acc)':'currentColor',opacity:i===1?1:.55},s);});
+      A('path',{d:'M96 128 h110 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-12 v18 l-20 -18 h-78 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14 z',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linejoin':'round','stroke-dasharray':'6 6',opacity:.7},s);
+      A('text',{x:151,y:164,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'currentColor',opacity:.7,'font-family':'Inter,sans-serif'},s).textContent='48 hrs · no reply';
+      A('rect',{x:16,y:46,width:146,height:3,rx:1.5,fill:'var(--acc)',opacity:.85,'class':'scan'},s);
+      var b=A('g',{'class':'badge'},s);A('circle',{cx:200,cy:52,r:22,fill:'var(--acc)'},b);
+      A('rect',{x:197,y:38,width:6,height:18,rx:3,fill:'var(--badge-ink)'},b);A('circle',{cx:200,cy:63,r:3.5,fill:'var(--badge-ink)'},b);
+      [[188,108,7],[208,96,4],[176,20,5]].forEach(function(p){var x=p[0],y=p[1],r=p[2];A('path',{d:'M'+x+' '+(y-r*2)+' Q '+x+' '+y+' '+(x+r*2)+' '+y+' Q '+x+' '+y+' '+x+' '+(y+r*2)+' Q '+x+' '+y+' '+(x-r*2)+' '+y+' Q '+x+' '+y+' '+x+' '+(y-r*2)+' Z',fill:'currentColor','class':'twinkle'},s);});
+    },
     moonphase:function(s){ // complications: a moon-phase dial with a date window
       A('circle',{cx:120,cy:120,r:104,fill:'none',stroke:'currentColor','stroke-width':3},s);
       A('circle',{cx:120,cy:120,r:94,fill:'none',stroke:'currentColor','stroke-width':1.2,opacity:.45},s);
