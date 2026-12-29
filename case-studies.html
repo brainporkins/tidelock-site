@@ -40,7 +40,7 @@
     <div class="eyebrow eyebrow--light">Case study · Full-service HubSpot</div>
     <span class="client-logo client-logo--light"><img src="assets/teddy-logo-white.png" alt="Teddy Baldassarre" onerror="this.parentNode.classList.add('is-text');this.remove()"><b>Teddy Baldassarre</b></span>
     <h1 class="h-xxl">One partner for the<br><span class="ember">whole sales system.</span></h1>
-    <p class="lead">Teddy Baldassarre sells luxury watches online and through digital and retail advisors. We moved their entire sales operation into HubSpot, then stayed on to build everything around it: commissions, repairs, routing, reporting and the quirks in between.</p>
+    <p class="lead">Teddy Baldassarre sells luxury watches online and through digital and retail advisors. We moved their entire sales operation into HubSpot, then stayed on to build everything around it: commissions, repairs, routing, an AI follow-up agent, reporting and the quirks in between.</p>
   </div>
   <div class="wrap cs-hero__stats">
     <div><b>8</b><span>custom objects</span></div>
@@ -51,7 +51,7 @@
   <svg class="cs-hero__watch watch" data-dial="black" viewBox="0 0 200 260" aria-hidden="true"></svg>
 </section>
 
-<nav class="cs-index wrap" aria-label="Chapters"><a href="#migration"><span>01</span>The whole sales team, moved into HubSpot</a><a href="#commission"><span>02</span>Commission reporting that runs itself</a><a href="#repairs"><span>03</span>A custom repair pipeline</a><a href="#routing"><span>04</span>Custom lead routing</a><a href="#dashboards"><span>05</span>Dashboards for every team</a><a href="#complications"><span>06</span>Complications, handled</a></nav>
+<nav class="cs-index wrap" aria-label="Chapters"><a href="#migration"><span>01</span>The whole sales team, moved into HubSpot</a><a href="#commission"><span>02</span>Commission reporting that runs itself</a><a href="#repairs"><span>03</span>A custom repair pipeline</a><a href="#routing"><span>04</span>Custom lead routing</a><a href="#agent"><span>05</span>An AI agent that catches missed promises</a><a href="#dashboards"><span>06</span>Dashboards for every team</a><a href="#complications"><span>07</span>Complications, handled</a></nav>
 
 <section class="cs" id="migration">
   <div class="wrap cs__grid">
@@ -105,26 +105,42 @@
   <div class="wrap cs__grid">
     <div class="cs__art case--sand reveal">
       <svg class="art" data-art="routes" viewBox="0 0 240 240" aria-hidden="true"></svg>
-      <div class="case__metric"><div class="case__num">15 min</div><div class="case__lab">longest an inbox email waits for an owner</div></div>
+      <div class="case__metric"><div class="case__num">1 min</div><div class="case__lab">longest a lead waits for an owner</div></div>
     </div>
     <div class="cs__copy reveal">
       <div class="eyebrow">Chapter 04</div>
       <h2 class="h-lg">Custom lead routing</h2>
       <h3 class="cs__h">The need</h3><p>Inquiries, carts, checkouts, contact forms and emails arrive around the clock. Each one should reach the customer's own advisor if they have one, and a rep who's working if they don't. Off-the-shelf routing tools couldn't keep lead counts even across reps with very different schedules.</p>
-      <h3 class="cs__h">What we built</h3><ul class="cs__list"><li>Owner-first routing, so returning customers reach the advisor they already know</li><li>Round-robin assignment for new leads across product inquiries, abandoned carts, checkouts and contact forms</li><li>A 15-minute fallback so no inbox email sits without an owner</li><li>A task for every assignment, linked to the customer so managers can see it</li><li>Slack alerts when a customer hasn't had a reply in four hours, and off-hours auto-replies</li><li>A purpose-built router that keeps lead counts even over the month and plugs straight into HubSpot workflows</li></ul>
-      <div class="cs__results"><div class="cs__res"><div class="cs__resnum">15 min</div><div>longest an email waits for an owner</div></div><div class="cs__res"><div class="cs__resnum">4 hours</div><div>before an unanswered customer is flagged in Slack</div></div></div>
+      <h3 class="cs__h">What we built</h3><ul class="cs__list"><li>Owner-first routing, so returning customers reach the advisor they already know</li><li>Round-robin assignment for new leads across product inquiries, abandoned carts, checkouts and contact forms</li><li>Leads assigned in under a minute, with a fallback so no inbox email sits without an owner</li><li>A task for every assignment, linked to the customer so managers can see it</li><li>Slack alerts when a customer hasn't had a reply in four hours, and off-hours auto-replies</li><li>A purpose-built router that keeps lead counts even over the month and plugs straight into HubSpot workflows</li></ul>
+      <div class="cs__results"><div class="cs__res"><div class="cs__resnum">1 min</div><div>longest a lead waits for an owner</div></div><div class="cs__res"><div class="cs__resnum">4 hours</div><div>before an unanswered customer is flagged in Slack</div></div></div>
     </div>
   </div>
 </section>
 
-<section class="cs" id="dashboards">
+<section class="cs" id="agent">
+  <div class="wrap cs__grid">
+    <div class="cs__art case--ink2 reveal">
+      <svg class="art" data-art="agent" viewBox="0 0 240 240" aria-hidden="true"></svg>
+      <div class="case__metric"><div class="case__num">48 hrs</div><div class="case__lab">before a quiet conversation gets a second look</div></div>
+    </div>
+    <div class="cs__copy reveal">
+      <div class="eyebrow">Chapter 05</div>
+      <h2 class="h-lg">An AI agent that catches missed promises</h2>
+      <h3 class="cs__h">The need</h3><p>The worst misses in a sales inbox aren't the obvious unanswered emails. They're the threads where a rep wrote "let me check on that and get back to you" and never did. A simple rule can't tell those apart from conversations that are genuinely finished.</p>
+      <h3 class="cs__h">What we built</h3><ul class="cs__list"><li>An agentic workflow that picks up any customer conversation that has gone 48 hours without a reply</li><li>An AI model reads the thread and decides whether the customer is owed a reply or a promise was missed</li><li>The verdict goes back into HubSpot, which alerts the rep in Slack with what's owed</li><li>One conversation at a time, with the AI access documented and approved by the client</li></ul>
+      <div class="cs__results"><div class="cs__res"><div class="cs__resnum">48 hrs</div><div>before a quiet conversation gets a second look</div></div><div class="cs__res"><div class="cs__resnum">Every</div><div>missed promise sent to the rep in Slack</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs cs--flip" id="dashboards">
   <div class="wrap cs__grid">
     <div class="cs__art case--linen reveal">
       <svg class="art" data-art="subdials" viewBox="0 0 240 240" aria-hidden="true"></svg>
       <div class="case__metric"><div class="case__num">6 teams</div><div class="case__lab">each with dashboards built around their numbers</div></div>
     </div>
     <div class="cs__copy reveal">
-      <div class="eyebrow">Chapter 05</div>
+      <div class="eyebrow">Chapter 06</div>
       <h2 class="h-lg">Dashboards for every team</h2>
       <h3 class="cs__h">The need</h3><p>Leadership, digital sales, outbound, retail, finance and marketing each needed their own numbers, from data they could trust and without asking someone to pull a report.</p>
       <h3 class="cs__h">What we built</h3><ul class="cs__list"><li>An executive overview for leadership</li><li>Digital sales: discount percentage by rep and week, calculated on real dollars</li><li>Outbound: a daily revenue report, a weekly trend and sequence-level attribution</li><li>Retail: advisor adoption and activity</li><li>Finance: commission for every rep, by team and by month</li><li>Marketing: a quiz attribution dashboard, plus a daily restock report for the sales lead</li></ul>
@@ -133,14 +149,14 @@
   </div>
 </section>
 
-<section class="cs cs--flip" id="complications">
+<section class="cs" id="complications">
   <div class="wrap cs__grid">
-    <div class="cs__art case--ink2 reveal">
+    <div class="cs__art case--ember reveal">
       <svg class="art" data-art="moonphase" viewBox="0 0 240 240" aria-hidden="true"></svg>
       <div class="case__metric"><div class="case__num">200+</div><div class="case__lab">workflows, including the edge cases</div></div>
     </div>
     <div class="cs__copy reveal">
-      <div class="eyebrow">Chapter 06</div>
+      <div class="eyebrow">Chapter 07</div>
       <h2 class="h-lg">Complications, handled</h2>
       <h3 class="cs__h">The need</h3><p>In watchmaking, a complication is anything beyond telling time. Every retailer has its own: allocated watches with waitlists, orders shared by two reps, vendors with their own discount rules. These are the custom workflows that keep those from turning into manual work.</p>
       <h3 class="cs__h">What we built</h3><ul class="cs__list"><li>Waitlist alerts for allocated watches: when one comes back in stock, the sales lead gets a Slack message listing everyone waiting, in line order</li><li>Restock checks so a brief inventory glitch never sends a false back-in-stock email</li><li>Order and deal owners kept in sync with Shopify sales tags, twice a day</li><li>Commission split automatically when an order carries two reps' tags</li><li>Vendor-specific discount caps applied to every catalog product</li><li>Alerts when a customer email goes unanswered, and a daily restock report</li></ul>
