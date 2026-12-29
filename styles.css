@@ -405,3 +405,23 @@ a{color:inherit}
 .case__metric{max-width:54%}
 .cs__art .art{right:24px;top:28px;width:62%;max-height:none}
 @media (max-width:560px){.case__art .art{width:150px;height:150px;right:8px;top:18px}}
+
+/* ---- card v3: solution on top, results below ---- */
+.case__art{height:300px;align-items:flex-end}
+.case__art .art{top:16px;right:14px;width:170px;height:170px;opacity:.95}
+.case__sol{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;max-width:100%}
+.case__sol h3{font-size:26px;font-weight:800;line-height:1.08;max-width:78%}
+.case__sol p{font-size:15px;line-height:1.45;opacity:.85;max-width:92%}
+.case__tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.case--ember .case__tag{opacity:.8}
+.case__tag--dark{color:var(--ember-dk);opacity:1}
+.case__body{gap:14px}
+.case__rs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.case__rs--one{grid-template-columns:1fr}
+.case__rnum{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.case__rlab{margin-top:6px;font-size:14px;line-height:1.35;color:var(--text2)}
+.case__r:first-child .case__rnum{color:var(--ember-dk)}
+@media (max-width:560px){.case__art{height:280px}.case__art .art{width:120px;height:120px}.case__sol h3{font-size:23px}}
+.case__art .art{top:16px;right:16px;width:142px;height:142px}
+.case__art{height:310px}
+@media (max-width:560px){.case__art .art{width:108px;height:108px;top:14px;right:12px}}
