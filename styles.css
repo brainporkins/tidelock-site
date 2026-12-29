@@ -375,3 +375,33 @@ a{color:inherit}
 @media (max-width:560px){.cases__btn{width:46px;height:46px}.cases__foot{flex-direction:column;align-items:flex-start}}
 .case__num--word{font-size:clamp(36px,3.4vw,46px)!important;line-height:1}
 .cs__art .case__num--word{font-size:clamp(44px,4.6vw,64px)!important}
+
+/* ---- chapter illustrations ---- */
+.case--ink,.case--ink2,.case--navy{--acc:var(--ember);--glass:rgba(250,247,242,.10)}
+.case--ember{--acc:var(--ink);--glass:rgba(250,247,242,.28)}
+.case--sand,.case--linen{--acc:var(--ember);--glass:rgba(255,255,255,.55)}
+.case__art .art{position:absolute;right:-6px;top:18px;height:240px;width:240px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.case:hover .art{transform:scale(1.05) rotate(-3deg)}
+.cs__art .art{position:absolute;right:-10px;top:24px;width:76%;height:auto;max-height:76%}
+.art .spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+.art .g-mid{animation-duration:15s}.art .g-fast{animation-duration:10s}
+.art .rev{animation-direction:reverse}
+.art .bar{transform-box:fill-box;transform-origin:bottom;animation:grow 3.2s ease-in-out infinite alternate}
+.art .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+.art .sweep{transform-origin:120px 120px;animation:spin 12s linear infinite}
+.art .moon{animation:drift 14s ease-in-out infinite alternate}
+.art .loupe{animation:hover 5s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grow{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
+@keyframes drift{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+@keyframes hover{from{transform:translate(0,0)}to{transform:translate(-10px,-8px)}}
+.cs-index{display:flex;flex-wrap:wrap;gap:10px;padding-top:44px}
+.cs-index a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);transition:border-color .2s,background .2s}
+.cs-index a:hover{border-color:var(--ink);background:#fff}
+.cs-index span{font-family:Manrope,Inter,sans-serif;font-weight:800;color:var(--ember-dk);font-size:13px}
+.cs{scroll-margin-top:90px}
+.case__art .art{right:12px;top:22px;width:190px;height:190px}
+.case__metric{max-width:54%}
+.cs__art .art{right:24px;top:28px;width:62%;max-height:none}
+@media (max-width:560px){.case__art .art{width:150px;height:150px;right:8px;top:18px}}
