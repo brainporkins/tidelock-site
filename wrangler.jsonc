@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers config: serves this folder as a static site.
+  // "name" must match the Worker in your Cloudflare account.
+  "name": "hookshot",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
