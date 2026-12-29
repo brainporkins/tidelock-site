@@ -4,3 +4,4 @@ wrangler.jsonc
 README.txt
 README.md
 .assetsignore
+assets/.gitkeep
