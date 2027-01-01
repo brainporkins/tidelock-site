@@ -63,7 +63,6 @@
     }
     size();draw(tLast);
     window.addEventListener('resize',function(){size();draw(tLast);});
-    if(reduce)return;
     if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(hero);}
     if(!mobile){window.addEventListener('mousemove',function(e){
       var r=hero.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-fx,e.clientY-r.top-fy);target=Math.max(0,1-d/380);});}
