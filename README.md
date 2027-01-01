@@ -1,6 +1,6 @@
-# Tidelock website
+# Vox Volta website
 
-Static site for tidelockagency.com, served by a Cloudflare Worker.
+Static site for voxvolta.com (Vox Volta · Lifecycle Marketing), served by a Cloudflare Worker.
 
 **Deploys automatically:** every commit to `main` is built and published by Cloudflare (Workers Builds). No more manual uploads.
 
