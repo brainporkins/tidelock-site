@@ -435,3 +435,23 @@ a{color:inherit}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 .cs__art .case__metric{max-width:82%}.cs__art .case__num{white-space:nowrap}
+
+/* hero proof chip */
+.hero__proof{display:flex;align-items:center;gap:14px;max-width:560px;padding:14px 20px;border:1px solid #34373E;border-radius:16px;background:rgba(22,24,29,.55);color:var(--muted);font-size:15px;line-height:1.4;transition:border-color .2s}
+.hero__proof:hover{border-color:var(--ember)}
+.hero__proof b{font-family:Manrope,Inter,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--ember);white-space:nowrap}
+/* case study at-a-glance */
+.cs-glance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:64px}
+.cs-glance__col{background:var(--sand);border-radius:22px;padding:28px 28px 30px;display:flex;flex-direction:column;gap:12px}
+.cs-glance__col p{color:var(--text2);line-height:1.55}
+.cs-glance__col--res{background:var(--ink);color:var(--linen)}
+.cs-glance__col--res p{color:var(--muted)}
+.cs-glance__col--res b{color:var(--ember);font-family:Manrope,Inter,sans-serif;font-size:22px}
+.cs-glance__col--res .eyebrow{color:var(--ember-lt)}
+/* mid-page CTA */
+.cs-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:90px;padding:24px 30px;border-radius:20px;background:var(--ink);color:var(--muted)}
+.cs-cta b{color:var(--linen)}
+@media (max-width:900px){.cs-glance{grid-template-columns:1fr;padding-top:44px}.cs-cta{margin-top:64px}.hero__proof b{font-size:24px}}
+.hero__proof,.hero__proof:hover{text-decoration:none}
+.cs-hero__h{max-width:780px}
+@media (min-width:901px){.cs-hero__h{max-width:720px}}
