@@ -33,7 +33,7 @@
       <a href="/lead-router/hubspot">HubSpot</a>
       <a href="/lead-router/slack" aria-current=page>Slack</a>
       <a href="https://router.voxvolta.com">Log in</a>
-      <a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember btn--sm">Book a demo</a>
+      <a href="#demo" class="btn btn--ember btn--sm">Book a demo</a>
     </nav>
   </div>
 </header>
@@ -44,7 +44,7 @@
 <nav class="guide__nav" aria-label="On this page"><a href="#what">What it sends</a><a href="#setup">Set it up</a><a href="#choose">Choose your messages</a><a href="#access">What it can access</a><a href="#remove">Remove it</a><a href="#help">Get help</a></nav>
 <div class="guide__body">
 <section id="what"><h2>What it sends</h2><p>Messages about a lead link to its record in HubSpot, so the next person can act on it.</p><div class="app"><div class="msg"><div><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" fill="#1f57e0"/><g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path stroke="#6d93f0" d="M190 400H330C430 400 400 600 520 600H560M330 400H560"/><path stroke="#fff" d="M190 400H330C430 400 400 200 520 200H560"/></g><circle cx="600" cy="400" r="68" fill="#6d93f0"/><circle cx="600" cy="600" r="68" fill="#6d93f0"/><circle cx="600" cy="200" r="86" fill="#fff"/><circle cx="190" cy="400" r="68" fill="#fff"/></svg><div><p><b>Lead Router</b><span>4:18 PM</span></p><p>Follow-up overdue: 1 lead assigned to Ana Torres</p><p><u>app.hubspot.com/contacts/…/record/0-3/456</u></p></div></div><div><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" fill="#1f57e0"/><g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path stroke="#6d93f0" d="M190 400H330C430 400 400 600 520 600H560M330 400H560"/><path stroke="#fff" d="M190 400H330C430 400 400 200 520 200H560"/></g><circle cx="600" cy="400" r="68" fill="#6d93f0"/><circle cx="600" cy="600" r="68" fill="#6d93f0"/><circle cx="600" cy="200" r="86" fill="#fff"/><circle cx="190" cy="400" r="68" fill="#fff"/></svg><div><p><b>Lead Router</b><span>4:18 PM</span></p><p>1 lead reassigned from Ana Torres to Ben Okafor due to no follow-up:</p><p><u>app.hubspot.com/contacts/…/record/0-3/456</u></p></div></div><div><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" fill="#1f57e0"/><g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path stroke="#6d93f0" d="M190 400H330C430 400 400 600 520 600H560M330 400H560"/><path stroke="#fff" d="M190 400H330C430 400 400 200 520 200H560"/></g><circle cx="600" cy="400" r="68" fill="#6d93f0"/><circle cx="600" cy="600" r="68" fill="#6d93f0"/><circle cx="600" cy="200" r="86" fill="#fff"/><circle cx="190" cy="400" r="68" fill="#fff"/></svg><div><p><b>Lead Router</b><span>4:18 PM</span></p><p>Resolved after 12 minutes: The most recent check for new leads failed. HubSpot is not responding.</p></div></div></div></div></section>
-<section id="setup"><h2>Set it up</h2><p>You need a Lead Router account with permission to change settings. If you don’t have one, <a class="txt" href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo">ask for an invitation</a>.</p><ol><li>Sign in at <a class="txt" href="https://router.voxvolta.com">router.voxvolta.com</a> and open <strong>Settings</strong>.</li><li>Under <strong>Slack notifications</strong>, choose <strong>Add to Slack</strong>.</li><li>Pick the workspace and channel, then choose <strong>Allow</strong>.</li></ol><p>You’ll come back to Lead Router, and a confirmation message appears in the channel. Your workspace may need an admin to approve new apps.</p></section>
+<section id="setup"><h2>Set it up</h2><p>You need a Lead Router account with permission to change settings. If you don’t have one, <a class="txt" href="#demo">ask for an invitation</a>.</p><ol><li>Sign in at <a class="txt" href="https://router.voxvolta.com">router.voxvolta.com</a> and open <strong>Settings</strong>.</li><li>Under <strong>Slack notifications</strong>, choose <strong>Add to Slack</strong>.</li><li>Pick the workspace and channel, then choose <strong>Allow</strong>.</li></ol><p>You’ll come back to Lead Router, and a confirmation message appears in the channel. Your workspace may need an admin to approve new apps.</p></section>
 <section id="choose"><h2>Choose your messages</h2><p>Open <strong>Notifications</strong> in Lead Router to turn each message on or off and change its wording. These are the settings you start with.</p><div class="app"><div class="tbl"><table><thead><tr><th>Message</th><th>At first</th><th>Sent when</th></tr></thead><tbody><tr><td>Lead assigned</td><td>Off</td><td>A rep gets a new lead. Good for small teams, busy for big ones.</td></tr><tr><td>Lead queued</td><td>Off</td><td>A lead comes in and nobody’s available.</td></tr><tr><td>Follow-up overdue</td><td>On</td><td>A rep hasn’t contacted a lead in the time you set.</td></tr><tr><td>Lead reassigned</td><td>On</td><td>A lead moves to someone else because nobody followed up.</td></tr><tr><td>Problems with routing</td><td>On</td><td>HubSpot is disconnected, an assignment failed, or leads are stuck.</td></tr><tr><td>Problem resolved</td><td>On</td><td>It’s working again, and how long it took.</td></tr></tbody></table></div></div><p>You can also set notification hours. Anything outside them is held and arrives as one summary.</p></section>
 <section id="access"><h2>What it can access</h2><p>Lead Router asks Slack for one permission, <strong>incoming-webhook</strong>, which lets it post to the channel you pick. It can’t read your messages, files or member list.</p><p>We store the channel name, the workspace name and an encrypted address for posting. The <a class="txt" href="https://router.voxvolta.com/privacy">privacy policy</a> covers how long we keep them and how to have them deleted.</p></section>
 <section id="remove"><h2>Remove it</h2><p>In Lead Router, open <strong>Settings</strong> and choose <strong>Disconnect</strong> under Slack notifications. To remove the app from your workspace as well, open its page in Slack and choose <strong>Remove App</strong>. Lead routing carries on either way.</p></section>
@@ -55,8 +55,29 @@
   <div class="wrap">
     <div class="book__copy">
       <h2 class="h-xl">See it on your own leads.</h2>
-      <p class="lead" style="max-width:54ch">Email us and we’ll find 30 minutes. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
-      <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ink">Book a demo</a></div>
+      <p class="lead" style="max-width:54ch">Pick a time for a 30-minute demo. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
+    </div>
+    <div class="ask">
+      <div class="ask__cal">
+        <div class="meetings-iframe-container" data-src="https://meetings-na2.hubspot.com/brian-perkins?embed=true"></div>
+        <p>Calendar not showing? <a href="https://meetings-na2.hubspot.com/brian-perkins" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
+      <form class="ask__form" id="askForm" novalidate>
+        <h3>Or send us a note</h3>
+        <div class="ask__two">
+          <label>First name<input name="firstname" autocomplete="given-name" required></label>
+          <label>Last name<input name="lastname" autocomplete="family-name"></label>
+        </div>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+        <label>How many reps take leads?<select name="reps"><option value="">Choose one</option><option>1 to 5</option><option>6 to 15</option><option>16 to 40</option><option>More than 40</option></select></label>
+        <label>How do you route leads today? <i>Optional</i><textarea name="note" rows="3"></textarea></label>
+        <label class="ask__check"><input type="checkbox" name="setup">I’m interested in white-glove setup ($500 flat)</label>
+        <p class="ask__err" id="askErr" role="alert" hidden></p>
+        <button class="btn btn--ink" type="submit">Send</button>
+        <p class="ask__fine">We use your details to reply to you. <a href="https://router.voxvolta.com/privacy">Privacy policy</a></p>
+      </form>
+      <div class="ask__form ask__done" id="askDone" tabindex="-1" hidden><h3>Thanks, we have it.</h3><p>We’ll reply by email. If you’d rather talk sooner, pick a time on the calendar.</p></div>
     </div>
   </div>
   <footer class="wrap footer">
@@ -67,6 +88,7 @@
 </main>
 
 <script src="/main.js"></script>
-
+<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+<script src="/lead-router.js"></script>
 </body>
 </html>

@@ -133,3 +133,26 @@
   .guide-hero{padding:124px 0 60px}
   .flow{padding:24px 18px}
 }
+
+/* booking calendar and contact form */
+.lr .ask{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start;margin-top:40px}
+.ask__cal,.ask__form{background:#fff;border-radius:16px;color:#16181d}
+.ask__cal{overflow:hidden;padding:12px 0 18px}
+.ask__cal iframe{display:block;width:100%;min-height:680px;border:0}
+.ask__cal p{font-size:14px;padding:0 24px;color:#4b5261}
+.ask__form{padding:30px 28px;display:flex;flex-direction:column;gap:16px}
+.ask__form[hidden]{display:none}
+.ask__form h3{font-size:24px;font-weight:700}
+.ask__two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ask__form label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.ask__form label i{font-style:normal;font-weight:400;color:#5b6272}
+.ask__form input:not([type=checkbox]),.ask__form select,.ask__form textarea{font:400 16px/1.4 Inter,system-ui,sans-serif;color:#16181d;background:#fff;border:1px solid #8a91a0;border-radius:8px;padding:11px 12px;width:100%}
+.ask__form textarea{resize:vertical}
+.ask__form :is(input,select,textarea):focus-visible{outline:3px solid #1f57e0;outline-offset:1px}
+.ask__form [aria-invalid=true]{border-color:#b3261e}
+.ask__form .ask__check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
+.ask__check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#1746c7}
+.ask__err{color:#b3261e;font-size:15px;font-weight:600}
+.ask__fine{font-size:14px;color:#4b5261}
+.ask__done{outline:none}
+@media(max-width:960px){.lr .ask{grid-template-columns:1fr}}

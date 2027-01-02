@@ -33,7 +33,7 @@
       <a href="/lead-router/hubspot" aria-current=page>HubSpot</a>
       <a href="/lead-router/slack">Slack</a>
       <a href="https://router.voxvolta.com">Log in</a>
-      <a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember btn--sm">Book a demo</a>
+      <a href="#demo" class="btn btn--ember btn--sm">Book a demo</a>
     </nav>
   </div>
 </header>
@@ -43,7 +43,7 @@
 <section class="section"><div class="wrap guide">
 <nav class="guide__nav" aria-label="On this page"><a href="#before">Before you start</a><a href="#setup">Set it up</a><a href="#workflow">Add the workflow step</a><a href="#live">Go live</a><a href="#data">What it reads and updates</a><a href="#remove">Disconnect or remove</a><a href="#help">Get help</a></nav>
 <div class="guide__body">
-<section id="before"><h2>Before you start</h2><ul><li><strong>A Lead Router invitation.</strong> Accounts are by invitation for now. <a class="txt" href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo">Ask for one</a>.</li><li><strong>Permission to install apps in HubSpot.</strong> A super admin can always do it.</li><li><strong>HubSpot workflows,</strong> if you want to use the workflow step. They come with Professional and Enterprise plans. Without them, Lead Router can watch a deal pipeline on its own.</li><li><strong>Reps who set their status.</strong> Lead Router relies on each person’s Available or Away status in HubSpot.</li></ul></section>
+<section id="before"><h2>Before you start</h2><ul><li><strong>A Lead Router invitation.</strong> Accounts are by invitation for now. <a class="txt" href="#demo">Ask for one</a>.</li><li><strong>Permission to install apps in HubSpot.</strong> A super admin can always do it.</li><li><strong>HubSpot workflows,</strong> if you want to use the workflow step. They come with Professional and Enterprise plans. Without them, Lead Router can watch a deal pipeline on its own.</li><li><strong>Reps who set their status.</strong> Lead Router relies on each person’s Available or Away status in HubSpot.</li></ul></section>
 <section id="setup"><h2>Set it up</h2><ol><li>Sign in at <a class="txt" href="https://router.voxvolta.com">router.voxvolta.com</a> and choose <strong>Connect HubSpot</strong>.</li><li>Read and accept the privacy policy, pick your HubSpot account and approve the permissions. HubSpot may ask you to confirm because Lead Router isn’t listed in its marketplace yet.</li><li>Choose which leads to route: a deal pipeline, or only what your workflows send.</li><li>Choose the reps who should receive leads.</li><li>Set your rules, such as what happens when a customer already has a rep, or when nobody’s available.</li></ol><p>You’ll start in shadow mode. Lead Router records who it would have picked and leaves HubSpot alone.</p></section>
 <section id="workflow"><h2>Add the workflow step</h2><ol><li>In HubSpot, open or create a workflow and add an action.</li><li>Under <strong>Lead Router</strong>, choose <strong>Route with Lead Router</strong>.</li><li>Pick a router and save.</li></ol><div class="app"><div class="flow"><div><b>Deal is created</b>Pipeline is Sales</div><i></i><div class="is-ours"><b>Route with Lead Router</b><span class="pick"><span>Router</span><span>New inquiries</span></span></div><i></i><div><b>Create task</b>For the rep who got the lead</div></div></div><p>When you’re live, the workflow waits at this step until a rep is chosen. Later steps can use the result, the rep’s name and the rep’s ID.</p></section>
 <section id="live"><h2>Go live</h2><p>Turn off whatever assigns leads today, so two systems don’t both set owners. Then open <strong>Settings</strong> in Lead Router and switch to live mode. We turn on assigning for your account first, so email us when you’re ready.</p></section>
@@ -56,8 +56,29 @@
   <div class="wrap">
     <div class="book__copy">
       <h2 class="h-xl">See it on your own leads.</h2>
-      <p class="lead" style="max-width:54ch">Email us and we’ll find 30 minutes. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
-      <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ink">Book a demo</a></div>
+      <p class="lead" style="max-width:54ch">Pick a time for a 30-minute demo. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
+    </div>
+    <div class="ask">
+      <div class="ask__cal">
+        <div class="meetings-iframe-container" data-src="https://meetings-na2.hubspot.com/brian-perkins?embed=true"></div>
+        <p>Calendar not showing? <a href="https://meetings-na2.hubspot.com/brian-perkins" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
+      <form class="ask__form" id="askForm" novalidate>
+        <h3>Or send us a note</h3>
+        <div class="ask__two">
+          <label>First name<input name="firstname" autocomplete="given-name" required></label>
+          <label>Last name<input name="lastname" autocomplete="family-name"></label>
+        </div>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+        <label>How many reps take leads?<select name="reps"><option value="">Choose one</option><option>1 to 5</option><option>6 to 15</option><option>16 to 40</option><option>More than 40</option></select></label>
+        <label>How do you route leads today? <i>Optional</i><textarea name="note" rows="3"></textarea></label>
+        <label class="ask__check"><input type="checkbox" name="setup">I’m interested in white-glove setup ($500 flat)</label>
+        <p class="ask__err" id="askErr" role="alert" hidden></p>
+        <button class="btn btn--ink" type="submit">Send</button>
+        <p class="ask__fine">We use your details to reply to you. <a href="https://router.voxvolta.com/privacy">Privacy policy</a></p>
+      </form>
+      <div class="ask__form ask__done" id="askDone" tabindex="-1" hidden><h3>Thanks, we have it.</h3><p>We’ll reply by email. If you’d rather talk sooner, pick a time on the calendar.</p></div>
     </div>
   </div>
   <footer class="wrap footer">
@@ -68,6 +89,7 @@
 </main>
 
 <script src="/main.js"></script>
-
+<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+<script src="/lead-router.js"></script>
 </body>
 </html>
