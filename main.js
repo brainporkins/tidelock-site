@@ -108,9 +108,9 @@
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   // ================= CONFIG =================
-  // Fill these in to send quiz emails to HubSpot (Marketing > Forms; portal ID is in Settings > Account).
-  // The form needs fields: email, quiz_score, quiz_result, tidelock_variant (create the last three as contact properties).
-  var HUBSPOT_PORTAL_ID='', HUBSPOT_FORM_ID='';
+  // Quiz emails go to the "Retention quiz result" form in HubSpot (Marketing > Forms).
+  // The score and result are saved in the contact's Message field.
+  var HUBSPOT_PORTAL_ID='242387678', HUBSPOT_FORM_ID='ffab85ee-ea69-4f20-8bd6-a21c20691575';
 
   // ---- tracking: Google Analytics events + a dataLayer for anything else ----
   function hsTrack(name,params){
@@ -191,9 +191,9 @@
     byId('quizRestart').addEventListener('click',function(){i=0;ans=[];render();});
     byId('quizEmail').addEventListener('submit',function(e){
       e.preventDefault();var email=byId('quizEmailInput').value;
-      fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT_PORTAL_ID+'/'+HUBSPOT_FORM_ID,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({fields:[{name:'email',value:email},{name:'quiz_score',value:quiz.dataset.score},{name:'quiz_result',value:quiz.dataset.tier},{name:'tidelock_variant',value:variant}],context:{pageUri:location.href,pageName:document.title}})})
-      .then(function(){byId('quizThanks').hidden=false;hsTrack('diag_email',{variant:variant});}).catch(function(){byId('quizThanks').hidden=false;byId('quizThanks').textContent='Something went wrong. Email info@voxvolta.com instead.';});
+      fetch('https://api-na2.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT_PORTAL_ID+'/'+HUBSPOT_FORM_ID,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({fields:[{objectTypeId:'0-1',name:'email',value:email},{objectTypeId:'0-1',name:'message',value:'Retention quiz: '+quiz.dataset.tier+' ('+quiz.dataset.score+' of 10, higher means more to fix). Shown: '+variant}],context:{pageUri:location.href,pageName:document.title}})})
+      .then(function(r){if(!r.ok)throw 0;byId('quizThanks').textContent='Thanks. We\'ll be in touch by email.';byId('quizThanks').hidden=false;hsTrack('diag_email',{variant:variant});}).catch(function(){byId('quizThanks').hidden=false;byId('quizThanks').textContent='Something went wrong. Email info@voxvolta.com instead.';});
     });
   }
 
