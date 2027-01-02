@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Router · Lead routing for HubSpot teams</title>
+<meta name="description" content="Assign HubSpot leads to reps who are actually available, keep counts even all month, and see why every lead went where it did. One flat price per team.">
+<meta property="og:title" content="Lead Router · Lead routing for HubSpot teams">
+<meta property="og:description" content="Assign HubSpot leads to reps who are actually available, keep counts even all month, and see why every lead went where it did. One flat price per team.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16181D">
+<!-- REMOVE THIS LINE AT LAUNCH: keeps the page out of search engines while it is being reviewed -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lead-router.css">
+<!-- HUBSPOT TRACKING CODE: paste HubSpot's tracking <script> here (Settings > Tracking code) -->
+</head>
+<body class="lr">
+
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a href="/" class="logo" aria-label="Vox Volta home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="11" y="18" width="14" height="84" rx="7" fill="currentColor"/><rect x="32" y="42" width="14" height="60" rx="7" fill="currentColor"/><rect x="53" y="68" width="14" height="34" rx="7" fill="#E2622E"/><rect x="74" y="42" width="14" height="60" rx="7" fill="currentColor"/><rect x="95" y="18" width="14" height="84" rx="7" fill="currentColor"/></svg>
+      <span class="logo__txt"><b>vox volta</b><small>Lifecycle Marketing</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/lead-router" aria-current=page>Lead Router</a>
+      <a href="/lead-router#pricing">Pricing</a>
+      <a href="/lead-router/hubspot">HubSpot</a>
+      <a href="/lead-router/slack">Slack</a>
+      <a href="https://router.voxvolta.com">Log in</a>
+      <a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember btn--sm">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="lr-hero">
+  <div class="wrap">
+    <div class="lr-hero__copy">
+      <h1>Send every lead to a rep who’s <span class="ember">actually there.</span></h1>
+      <div class="lr-hero__side">
+        <p class="lead">Lead Router assigns HubSpot leads to whoever’s available, usually in under a minute, and keeps the counts even all month. One flat price for the whole team.</p>
+        <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember">Book a demo</a><a href="#pricing" class="btn btn--ghost">See pricing</a></div>
+      </div>
+    </div>
+    <div class="app" role="group" aria-label="Working example of the Lead Router board">
+      <div class="app__bar"><span class="app__name"><svg viewBox="0 0 800 800" aria-hidden="true"><rect width="800" height="800" fill="#1f57e0"/><g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path stroke="#6d93f0" d="M190 400H330C430 400 400 600 520 600H560M330 400H560"/><path stroke="#fff" d="M190 400H330C430 400 400 200 520 200H560"/></g><circle cx="600" cy="400" r="68" fill="#6d93f0"/><circle cx="600" cy="600" r="68" fill="#6d93f0"/><circle cx="600" cy="200" r="86" fill="#fff"/><circle cx="190" cy="400" r="68" fill="#fff"/></svg>Lead Router</span><div class="app__tools"><button type="button" class="app__btn" id="pause">Pause</button><button type="button" class="app__btn app__btn--main" id="send">Send a lead</button></div></div>
+      <div class="lanes" id="lanes"></div>
+      <div class="app__log" id="log"></div>
+    </div>
+    <p class="lr-hint">Try it: mark a rep as away and watch where the next leads go. Names and leads are examples.</p>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <h2 class="h-xl reveal">If any of this sounds like last week</h2>
+    <dl class="fix"><div class="reveal"><dt>A hot lead went to someone on vacation.</dt><dd>Lead Router reads each rep’s status in HubSpot before every assignment. If they’re away, out of office or on time off, the lead goes to someone who’s working.</dd></div><div class="reveal"><dt>The rep with the slow shifts is 30 leads behind.</dt><dd>Counts stay level across the month, not just the day. Nobody gets more than two in a row while someone else is free, and planned days off don’t count against anyone.</dd></div><div class="reveal"><dt>A loyal customer got passed to a stranger.</dt><dd>Returning customers go back to the rep they know. You decide what happens when that rep is out, and your best customers can have rules of their own.</dd></div><div class="reveal"><dt>Forty leads came in overnight.</dt><dd>They wait in a queue and go out at a steady pace when the team is back, so the first person online doesn’t get them all.</dd></div><div class="reveal"><dt>Nobody called them back.</dt><dd>If a rep hasn’t followed up in the time you set, Lead Router can remind the team in Slack, then give the lead to someone else.</dd></div></dl>
+  </div>
+</section>
+
+<section class="section section--sand" id="how">
+  <div class="wrap">
+    <div class="show">
+      <div class="show__copy reveal"><h2 class="h-lg">“Why did she get that one?”</h2><p>Every lead has its reason written next to it. Reps can see it’s fair, and managers don’t have to defend it.</p></div>
+      <div class="app reveal"><div class="tbl"><table><thead><tr><th>Lead</th><th>Arrived</th><th>Assigned to</th><th>Reason</th></tr></thead><tbody><tr><td>Inquiry: a down jacket</td><td class="nb">4:18 PM</td><td class="nb">Priya Nair</td><td>Fewest leads this month among available reps</td></tr><tr><td>Cart: a camp stove</td><td class="nb">4:12 PM</td><td class="nb">Maya Ellison</td><td>Existing owner is available</td></tr><tr><td>Inquiry: ski bindings</td><td class="nb">4:06 PM</td><td class="nb">Owen Park</td><td>Next fewest leads this month (Theo Grant received the previous 2)</td></tr><tr><td>Inquiry: hiking boots</td><td class="nb">4:04 PM</td><td class="nb">Luis Romero</td><td>Existing owner Priya Nair unavailable; fewest leads this month among available reps</td></tr></tbody></table></div></div>
+    </div>
+    <div class="show show--flip">
+      <div class="show__copy reveal"><h2 class="h-lg">It’s one step in your HubSpot workflow.</h2><p>Add “Route with Lead Router” to any workflow and pick a router. The workflow waits for the assignment, then carries on with the rep’s name ready to use in emails and tasks.</p><p>It works with contacts, companies, deals, tickets, leads and custom objects.</p><p><a class="txt" href="/lead-router/hubspot">See the HubSpot setup guide</a></p></div>
+      <div class="app reveal"><div class="flow"><div><b>Form submitted</b>Product inquiry</div><i></i><div class="is-ours"><b>Route with Lead Router</b><span class="pick"><span>Router</span><span>New inquiries</span></span></div><i></i><div><b>Send email</b>From the rep who got the lead</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shadow">
+  <div class="wrap how">
+    <div class="how__intro reveal"><h2 class="h-lg">Watch it work before you trust it.</h2><p class="lr-sub">Shadow mode runs next to whatever you use today and changes nothing in HubSpot.</p></div>
+    <ol class="steps">
+      <li class="reveal"><span class="steps__wk">First</span><h3>Connect HubSpot</h3><p>Sign in with HubSpot, pick which leads to route and who’s on the team. Setup asks one question at a time.</p></li>
+      <li class="reveal"><span class="steps__wk">Then</span><h3>Compare</h3><p>See who Lead Router would have picked beside who really got the lead, how long each took, and which ones went to someone who was away.</p></li>
+      <li class="reveal"><span class="steps__wk">When you’re ready</span><h3>Go live</h3><p>Turn off your old router and switch Lead Router on. You can go back to shadow mode at any time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--ink" id="features">
+  <div class="wrap">
+    <h2 class="h-xl reveal">Everything’s in every plan.</h2>
+    <ul class="more"><li><b>As many routers as you need</b>One for new inquiries, one for VIPs, one for renewals. Each has its own team and rules.</li><li><b>Shares and daily limits</b>Give a new hire half a share, or cap how many leads anyone gets in a day.</li><li><b>Territories</b>Match leads to reps by state, country, brand or any contact or deal field.</li><li><b>Five ways to take turns</b>Even counts, strict rotation, open workload, priority order or random.</li><li><b>Meetings</b>Skip reps who are in a meeting HubSpot knows about.</li><li><b>After-hours field</b>Set a HubSpot property when nobody’s in, so your own after-hours email can go out.</li><li><b>Your whole team can look</b>Managers and admins are free. Choose who can change settings and who can only view.</li><li><b>Alerts when something’s wrong</b>If leads stop moving, you hear about it in Slack and in the app.</li></ul>
+  </div>
+</section>
+
+<section class="section section--sand" id="pricing">
+  <div class="wrap">
+    <h2 class="h-xl">One price for your whole team.</h2>
+    <p class="lr-sub" style="margin-top:18px">The price you see is the price you pay. Adding a rep doesn’t change your bill until you outgrow the plan.</p>
+    <div class="bill" role="group" aria-label="Billing"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly, two months free</button></div>
+    <div class="plans">
+      <div class="plan"><h3>Up to 5 reps</h3><div class="plan__p">$79<small>a month</small></div><p>For a small team sharing one inbox of leads.</p></div>
+      <div class="plan"><h3>Up to 15 reps</h3><div class="plan__p">$149<small>a month</small></div><p>For a sales floor with shifts, days off and regulars.</p></div>
+      <div class="plan"><h3>Up to 40 reps</h3><div class="plan__p">$299<small>a month</small></div><p>For several teams, each with rules of their own.</p></div>
+    </div>
+    <p class="plans__all">Each plan covers one HubSpot account, with unlimited routers, rules and manager logins, and up to 10,000 leads a month. Start with 14 days free in shadow mode. Want us to set it up? That’s a one-time fee from $500.</p>
+    <div class="calc">
+      <div><label for="reps">Reps who get leads <output id="repsOut" for="reps">8</output></label><input type="range" id="reps" min="1" max="40" value="8"><label for="each">What you pay per rep each month now <span style="white-space:nowrap">$ <input type="number" id="each" min="0" max="500" value="25" inputmode="decimal"></span></label></div>
+      <div aria-live="polite"><p class="calc__out" id="calcOut"></p><p id="calcWhy"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="story">
+  <div class="wrap show">
+    <div class="show__copy reveal"><h2 class="h-lg">It started on a real sales floor.</h2></div>
+    <div class="reveal"><p class="lr-sub">We built the sales system in HubSpot for Teddy Baldassarre, a luxury watch retailer whose advisors work different shifts and know their customers by name. The routers we could buy couldn’t keep customers with their own advisor or keep the counts fair. So we built one that could.</p><p style="margin-top:22px"><a class="txt" href="/case-studies#routing">Read the case study</a></p></div>
+  </div>
+</section>
+
+<section class="section section--tight" id="faq">
+  <div class="wrap faq">
+    <div class="faq__intro"><h2 class="h-lg">Good questions</h2></div>
+    <div class="faq__list"><details><summary>What counts as a rep?</summary><p>Anyone who can receive leads. Managers, admins and people who only look are free. Someone in three routers still counts once.</p></details><details><summary>Do we need a certain HubSpot plan?</summary><p>The workflow step needs a plan that includes HubSpot workflows, which means Professional or Enterprise. Lead Router can also watch a deal pipeline on its own, without a workflow.</p></details><details><summary>Will it touch our HubSpot data during the trial?</summary><p>Not in shadow mode. It reads new leads and writes down who it would have picked. Nothing in HubSpot changes until you go live.</p></details><details><summary>How fast are leads assigned?</summary><p>Lead Router checks for new leads every minute, so usually in under a minute. Leads sent by a HubSpot workflow start as soon as the workflow reaches the step.</p></details><details><summary>What if nobody’s available?</summary><p>The lead waits in a queue and goes out when someone’s back. You can also send it to a backup rep.</p></details><details><summary>What happens when we outgrow a plan?</summary><p>You move to the next one at your next billing date, and we’ll tell you first. Above 40 reps, or 10,000 leads a month, talk to us.</p></details><details><summary>What do you do with our data?</summary><p>Lead Router keeps the IDs it needs to show who got which lead and why. Customer names are read from HubSpot when you open a page and aren’t stored. The <a class="txt" href="https://router.voxvolta.com/privacy">privacy policy</a> has the details.</p></details><details><summary>Who’s behind it?</summary><p>Vox Volta, a CRM and lifecycle agency in Boise, Idaho. The people who build it are the people who answer your email.</p></details></div>
+  </div>
+</section>
+
+<section class="book" id="demo">
+  <div class="wrap">
+    <div class="book__copy">
+      <h2 class="h-xl">See it on your own leads.</h2>
+      <p class="lead" style="max-width:54ch">Email us and we’ll find 30 minutes. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
+      <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ink">Book a demo</a></div>
+    </div>
+  </div>
+  <footer class="wrap footer">
+    <span>© <span id="yr">2027</span> Vox Volta · Boise, Idaho. HubSpot and Slack are trademarks of their owners. Lead Router isn’t made or endorsed by them.</span>
+    <span class="footer__links"><a href="/lead-router/hubspot">HubSpot guide</a><a href="/lead-router/slack">Slack guide</a><a href="https://router.voxvolta.com/privacy">Privacy policy</a><a href="mailto:info@voxvolta.com">info@voxvolta.com</a></span>
+  </footer>
+</section>
+</main>
+
+<script src="/main.js"></script>
+<script src="/lead-router.js"></script>
+</body>
+</html>
