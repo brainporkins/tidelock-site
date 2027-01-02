@@ -1,12 +1,12 @@
 // Lead Router product page: the working board, the price switch and the calculator.
 (function(){
-  var $=function(s){return document.querySelector(s);},still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s){return document.querySelector(s);};
 
   // ---- the board: same rules as the product's standard setting. Away reps are skipped, and the next lead goes to whoever has the fewest. ----
   var box=$('#lanes');
   if(box){
     var SPAN=46,names=['Maya Ellison','Owen Park','Priya Nair','Luis Romero','Theo Grant'],things=['a trail bike','a rooftop tent','hiking boots','a touring pack','ski bindings','a camp stove','a down jacket'];
-    var now=0,nextAt=1.6,queue=[],run=[],paused=still,log=$('#log'),seed=5;
+    var now=0,nextAt=1.6,queue=[],run=[],paused=false,log=$('#log'),seed=5;
     function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
     var reps=names.map(function(n,i){
       var d=document.createElement('div');d.className='lane';
@@ -69,4 +69,20 @@
     bills.forEach(function(b){b.onclick=function(){yearly=b.getAttribute('data-bill')==='year';bills.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});prices();};});
     reps2.oninput=prices;each.oninput=prices;prices();
   }
+
+  // ---- contact form: goes to the "Lead Router demo request" form in HubSpot ----
+  var form=$('#askForm');
+  if(form)form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(n){return form.elements[n].value.trim();},err=$('#askErr'),btn=form.querySelector('button');
+    var bad=[['firstname','Add your first name.'],['email','Add a valid work email.'],['company','Add your company name.']].filter(function(f){var el=form.elements[f[0]],no=!v(f[0])||!el.checkValidity();el.setAttribute('aria-invalid',String(no));return no;});
+    if(bad.length){err.textContent=bad[0][1];err.hidden=false;form.elements[bad[0][0]].focus();return;}
+    err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    var msg=['Reps taking leads: '+(v('reps')||'not given'),'White-glove setup ($500): '+(form.elements.setup.checked?'interested':'not ticked'),'Routing today: '+(v('note')||'not given')].join('\n');
+    var fields=['firstname','lastname','email','company'].map(function(n){return {objectTypeId:'0-1',name:n,value:v(n)};}).filter(function(f){return f.value;});
+    fields.push({objectTypeId:'0-1',name:'message',value:msg});
+    fetch('https://api-na2.hsforms.com/submissions/v3/integration/submit/242387678/810c57b7-e256-4fa7-bed9-f46a5c51c8e5',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href,pageName:document.title}})})
+      .then(function(r){if(!r.ok)throw 0;form.hidden=true;var d=$('#askDone');d.hidden=false;d.focus();})
+      .catch(function(){btn.disabled=false;btn.textContent='Send';err.textContent='That didn’t send. Try again, or email info@voxvolta.com.';err.hidden=false;});
+  });
 })();

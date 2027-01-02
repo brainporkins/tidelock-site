@@ -33,7 +33,7 @@
       <a href="/lead-router/hubspot">HubSpot</a>
       <a href="/lead-router/slack">Slack</a>
       <a href="https://router.voxvolta.com">Log in</a>
-      <a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember btn--sm">Book a demo</a>
+      <a href="#demo" class="btn btn--ember btn--sm">Book a demo</a>
     </nav>
   </div>
 </header>
@@ -45,7 +45,7 @@
       <h1>Send every lead to a rep who’s <span class="ember">actually there.</span></h1>
       <div class="lr-hero__side">
         <p class="lead">Lead Router assigns HubSpot leads to whoever’s available, usually in under a minute, and keeps the counts even all month. One flat price for the whole team.</p>
-        <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember">Book a demo</a><a href="#pricing" class="btn btn--ghost">See pricing</a></div>
+        <div class="btns"><a href="#demo" class="btn btn--ember">Book a demo</a><a href="#pricing" class="btn btn--ghost">See pricing</a></div>
       </div>
     </div>
     <div class="app" role="group" aria-label="Working example of the Lead Router board">
@@ -105,7 +105,7 @@
       <div class="plan"><h3>Up to 15 reps</h3><div class="plan__p">$149<small>a month</small></div><p>For a sales floor with shifts, days off and regulars.</p></div>
       <div class="plan"><h3>Up to 40 reps</h3><div class="plan__p">$299<small>a month</small></div><p>For several teams, each with rules of their own.</p></div>
     </div>
-    <p class="plans__all">Each plan covers one HubSpot account, with unlimited routers, rules and manager logins, and up to 10,000 leads a month. Start with 14 days free in shadow mode. Want us to set it up? That’s a one-time fee from $500.</p>
+    <p class="plans__all">Each plan covers one HubSpot account, with unlimited routers, rules and manager logins, and up to 10,000 leads a month. Start with 14 days free in shadow mode. Want us to set it up for you? White-glove setup is a flat $500, paid once.</p>
     <div class="calc">
       <div><label for="reps">Reps who get leads <output id="repsOut" for="reps">8</output></label><input type="range" id="reps" min="1" max="40" value="8"><label for="each">What you pay per rep each month now <span style="white-space:nowrap">$ <input type="number" id="each" min="0" max="500" value="25" inputmode="decimal"></span></label></div>
       <div aria-live="polite"><p class="calc__out" id="calcOut"></p><p id="calcWhy"></p></div>
@@ -131,8 +131,29 @@
   <div class="wrap">
     <div class="book__copy">
       <h2 class="h-xl">See it on your own leads.</h2>
-      <p class="lead" style="max-width:54ch">Email us and we’ll find 30 minutes. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
-      <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ink">Book a demo</a></div>
+      <p class="lead" style="max-width:54ch">Pick a time for a 30-minute demo. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
+    </div>
+    <div class="ask">
+      <div class="ask__cal">
+        <div class="meetings-iframe-container" data-src="https://meetings-na2.hubspot.com/brian-perkins?embed=true"></div>
+        <p>Calendar not showing? <a href="https://meetings-na2.hubspot.com/brian-perkins" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
+      <form class="ask__form" id="askForm" novalidate>
+        <h3>Or send us a note</h3>
+        <div class="ask__two">
+          <label>First name<input name="firstname" autocomplete="given-name" required></label>
+          <label>Last name<input name="lastname" autocomplete="family-name"></label>
+        </div>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+        <label>How many reps take leads?<select name="reps"><option value="">Choose one</option><option>1 to 5</option><option>6 to 15</option><option>16 to 40</option><option>More than 40</option></select></label>
+        <label>How do you route leads today? <i>Optional</i><textarea name="note" rows="3"></textarea></label>
+        <label class="ask__check"><input type="checkbox" name="setup">I’m interested in white-glove setup ($500 flat)</label>
+        <p class="ask__err" id="askErr" role="alert" hidden></p>
+        <button class="btn btn--ink" type="submit">Send</button>
+        <p class="ask__fine">We use your details to reply to you. <a href="https://router.voxvolta.com/privacy">Privacy policy</a></p>
+      </form>
+      <div class="ask__form ask__done" id="askDone" tabindex="-1" hidden><h3>Thanks, we have it.</h3><p>We’ll reply by email. If you’d rather talk sooner, pick a time on the calendar.</p></div>
     </div>
   </div>
   <footer class="wrap footer">
@@ -143,6 +164,7 @@
 </main>
 
 <script src="/main.js"></script>
+<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
 <script src="/lead-router.js"></script>
 </body>
 </html>
