@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Router for HubSpot teams · Setup guide</title>
+<meta name="description" content="Connect Lead Router to HubSpot, add the routing step to a workflow, and see exactly which records it reads and updates.">
+<meta property="og:title" content="Lead Router for HubSpot teams · Setup guide">
+<meta property="og:description" content="Connect Lead Router to HubSpot, add the routing step to a workflow, and see exactly which records it reads and updates.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16181D">
+<!-- REMOVE THIS LINE AT LAUNCH: keeps the page out of search engines while it is being reviewed -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lead-router.css">
+<!-- HUBSPOT TRACKING CODE: paste HubSpot's tracking <script> here (Settings > Tracking code) -->
+</head>
+<body class="lr">
+
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a href="/" class="logo" aria-label="Vox Volta home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="11" y="18" width="14" height="84" rx="7" fill="currentColor"/><rect x="32" y="42" width="14" height="60" rx="7" fill="currentColor"/><rect x="53" y="68" width="14" height="34" rx="7" fill="#E2622E"/><rect x="74" y="42" width="14" height="60" rx="7" fill="currentColor"/><rect x="95" y="18" width="14" height="84" rx="7" fill="currentColor"/></svg>
+      <span class="logo__txt"><b>vox volta</b><small>Lifecycle Marketing</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/lead-router">Lead Router</a>
+      <a href="/lead-router#pricing">Pricing</a>
+      <a href="/lead-router/hubspot" aria-current=page>HubSpot</a>
+      <a href="/lead-router/slack">Slack</a>
+      <a href="https://router.voxvolta.com">Log in</a>
+      <a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ember btn--sm">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="guide-hero"><div class="wrap"><h1>Route leads from any HubSpot workflow.</h1><p class="lead">Lead Router adds one step to HubSpot workflows. It checks who’s available, picks the rep with the fewest leads this month and sets the owner for you.</p><div class="btns"><a href="https://router.voxvolta.com" class="btn btn--ember">Connect HubSpot</a><a href="#setup" class="btn btn--ghost">Read the setup guide</a></div></div></section>
+<section class="section"><div class="wrap guide">
+<nav class="guide__nav" aria-label="On this page"><a href="#before">Before you start</a><a href="#setup">Set it up</a><a href="#workflow">Add the workflow step</a><a href="#live">Go live</a><a href="#data">What it reads and updates</a><a href="#remove">Disconnect or remove</a><a href="#help">Get help</a></nav>
+<div class="guide__body">
+<section id="before"><h2>Before you start</h2><ul><li><strong>A Lead Router invitation.</strong> Accounts are by invitation for now. <a class="txt" href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo">Ask for one</a>.</li><li><strong>Permission to install apps in HubSpot.</strong> A super admin can always do it.</li><li><strong>HubSpot workflows,</strong> if you want to use the workflow step. They come with Professional and Enterprise plans. Without them, Lead Router can watch a deal pipeline on its own.</li><li><strong>Reps who set their status.</strong> Lead Router relies on each person’s Available or Away status in HubSpot.</li></ul></section>
+<section id="setup"><h2>Set it up</h2><ol><li>Sign in at <a class="txt" href="https://router.voxvolta.com">router.voxvolta.com</a> and choose <strong>Connect HubSpot</strong>.</li><li>Read and accept the privacy policy, pick your HubSpot account and approve the permissions. HubSpot may ask you to confirm because Lead Router isn’t listed in its marketplace yet.</li><li>Choose which leads to route: a deal pipeline, or only what your workflows send.</li><li>Choose the reps who should receive leads.</li><li>Set your rules, such as what happens when a customer already has a rep, or when nobody’s available.</li></ol><p>You’ll start in shadow mode. Lead Router records who it would have picked and leaves HubSpot alone.</p></section>
+<section id="workflow"><h2>Add the workflow step</h2><ol><li>In HubSpot, open or create a workflow and add an action.</li><li>Under <strong>Lead Router</strong>, choose <strong>Route with Lead Router</strong>.</li><li>Pick a router and save.</li></ol><div class="app"><div class="flow"><div><b>Deal is created</b>Pipeline is Sales</div><i></i><div class="is-ours"><b>Route with Lead Router</b><span class="pick"><span>Router</span><span>New inquiries</span></span></div><i></i><div><b>Create task</b>For the rep who got the lead</div></div></div><p>When you’re live, the workflow waits at this step until a rep is chosen. Later steps can use the result, the rep’s name and the rep’s ID.</p></section>
+<section id="live"><h2>Go live</h2><p>Turn off whatever assigns leads today, so two systems don’t both set owners. Then open <strong>Settings</strong> in Lead Router and switch to live mode. We turn on assigning for your account first, so email us when you’re ready.</p></section>
+<section id="data"><h2>What it reads and updates</h2><p>You approve these permissions once, when you connect. Lead Router only updates HubSpot in live mode.</p><div class="app"><div class="tbl"><table><thead><tr><th>In HubSpot</th><th>Access</th><th>Why</th></tr></thead><tbody><tr><td>Deals</td><td>Reads and updates</td><td>Finds new leads and checks the current owner. Sets the deal owner, and an after-hours property if you choose one.</td></tr><tr><td>Contacts</td><td>Reads and updates</td><td>Checks for an existing owner and the fields your rules use. Sets the owner when a workflow routes a contact.</td></tr><tr><td>Companies and tickets</td><td>Reads and updates</td><td>Sets the owner when a workflow routes one of them.</td></tr><tr><td>Leads and custom objects</td><td>Reads and updates, optional</td><td>The same, if your HubSpot plan includes them.</td></tr><tr><td>Users and owners</td><td>Reads</td><td>Lists your reps and checks who’s available, away or out of office.</td></tr><tr><td>Deal and contact properties</td><td>Reads</td><td>Fills the menus you pick from when setting rules.</td></tr><tr><td>Workflows</td><td>Reads, optional</td><td>Tells a waiting workflow that a rep has been chosen. Lead Router can’t edit your workflows.</td></tr></tbody></table></div></div><p>Records move both ways: Lead Router reads them from HubSpot and writes the owner back. It doesn’t create or delete records.</p></section>
+<section id="remove"><h2>Disconnect or remove</h2><ul><li><strong>In Lead Router:</strong> open <strong>Settings</strong> and choose <strong>Disconnect</strong>.</li><li><strong>In HubSpot:</strong> open <strong>Connected Apps</strong> in your settings, find Lead Router and uninstall it. Remove the Lead Router step from your workflows too.</li></ul><p>Either way, routing stops. Owners already set in HubSpot stay as they are. The <a class="txt" href="https://router.voxvolta.com/privacy">privacy policy</a> explains how long we keep your information.</p></section>
+<section id="help"><h2>Get help</h2><p>Email <a class="txt" href="mailto:info@voxvolta.com?subject=Lead%20Router%20help">info@voxvolta.com</a>. We reply within two business days, and sooner if leads aren’t being routed.</p></section>
+</div></div></section>
+
+<section class="book" id="demo">
+  <div class="wrap">
+    <div class="book__copy">
+      <h2 class="h-xl">See it on your own leads.</h2>
+      <p class="lead" style="max-width:54ch">Email us and we’ll find 30 minutes. We’ll connect it in shadow mode, so you can watch where your leads would go before anything changes.</p>
+      <div class="btns"><a href="mailto:info@voxvolta.com?subject=Lead%20Router%20demo" class="btn btn--ink">Book a demo</a></div>
+    </div>
+  </div>
+  <footer class="wrap footer">
+    <span>© <span id="yr">2027</span> Vox Volta · Boise, Idaho. HubSpot and Slack are trademarks of their owners. Lead Router isn’t made or endorsed by them.</span>
+    <span class="footer__links"><a href="/lead-router/hubspot">HubSpot guide</a><a href="/lead-router/slack">Slack guide</a><a href="https://router.voxvolta.com/privacy">Privacy policy</a><a href="mailto:info@voxvolta.com">info@voxvolta.com</a></span>
+  </footer>
+</section>
+</main>
+
+<script src="/main.js"></script>
+
+</body>
+</html>
